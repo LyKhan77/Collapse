@@ -188,6 +188,13 @@ class JobManager:
                     error_message=exc.message, completed_at=int(time.time()),
                 )
                 await self.bus.publish("job.updated", u)
+            except Exception as exc:
+                u = self.db.update_job(
+                    job_id, status="failed", error_code="INTERNAL_ERROR",
+                    error_message=str(exc)[:300] or "Unexpected worker failure.",
+                    completed_at=int(time.time()),
+                )
+                await self.bus.publish("job.updated", u)
 
     async def run_janitor_once(self, now: int | None = None) -> int:
         now = now or int(time.time())

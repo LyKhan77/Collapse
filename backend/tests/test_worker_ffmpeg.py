@@ -1,7 +1,9 @@
 import json
 import subprocess
+import sys
 from app.inspect_cache import InspectCache
-from app.worker import classify_ytdlp_error, convert_local_file_for_test
+from app.media_runner import _parse_worker_line
+from app.worker import _ytdlp_base_opts, classify_ytdlp_error, convert_local_file_for_test
 
 
 def test_inspect_cache_ttl():
@@ -41,3 +43,18 @@ def test_real_ffmpeg_trim_and_mp3_cover_art(sample_media, tmp_path):
     ))
     assert mp3_probe["format"]["tags"]["title"] == "Track"
     assert any(s.get("disposition", {}).get("attached_pic") == 1 for s in mp3_probe["streams"])
+
+
+def test_ytdlp_opts_enable_node_js_runtime_and_noprogress():
+    opts = _ytdlp_base_opts(None)
+    assert "node" in opts["js_runtimes"]
+    assert opts["noprogress"] is True
+
+
+def test_runner_ignores_non_json_stdout_noise():
+    assert _parse_worker_line(b"noisy log line\n") is None
+    assert _parse_worker_line(b"{broken json\n") is None
+    assert _parse_worker_line(b'{"type":"result","data":{"ok":true}}\n') == {
+        "type": "result",
+        "data": {"ok": True},
+    }

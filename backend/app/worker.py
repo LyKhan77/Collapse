@@ -3,12 +3,16 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 from typing import Any
+import urllib.request
+
+_IPC_OUT = sys.stdout
 
 
 def emit(obj: dict[str, Any]) -> None:
-    sys.stdout.write(json.dumps(obj) + "\n")
-    sys.stdout.flush()
+    _IPC_OUT.write(json.dumps(obj) + "\n")
+    _IPC_OUT.flush()
 
 
 def classify_ytdlp_error(msg: str) -> tuple[str, str]:
@@ -99,7 +103,9 @@ def _ytdlp_base_opts(cookies_file: str | None) -> dict[str, Any]:
     opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
+        "noprogress": True,
         "noplaylist": True,
+        "js_runtimes": {"node": {}, "deno": {}},
         "remote_components": ["ejs:github"],
     }
     if cookies_file and Path(cookies_file).exists():
@@ -155,15 +161,30 @@ def handle_download(req: dict[str, Any]) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     raw_tpl = str(out_dir / f"{req['job_id']}_raw.%(ext)s")
 
+    last_emit = 0.0
+    last_pct = -10.0
+
     def hook(d: dict[str, Any]) -> None:
+        nonlocal last_emit, last_pct
         if d.get("status") == "downloading":
             total = d.get("total_bytes") or d.get("total_bytes_estimate") or 0
             dl = d.get("downloaded_bytes") or 0
-            pct = (dl / total * 100.0) if total else 0.0
+            if total:
+                pct = dl / total * 100.0
+            elif d.get("fragment_count"):
+                pct = (d.get("fragment_index") or 0) / d["fragment_count"] * 100.0
+            else:
+                pct = 0.0
+            pct = round(min(99.0, pct), 1)
+            now = time.monotonic()
+            if now - last_emit < 0.25 and abs(pct - last_pct) < 2.0:
+                return
+            last_emit = now
+            last_pct = pct
             spd = d.get("speed")
             emit({
                 "type": "progress",
-                "progress": round(min(99.0, pct), 1),
+                "progress": pct,
                 "speed": f"{spd / 1048576:.1f} MB/s" if spd else None,
                 "eta": int(d["eta"]) if d.get("eta") else None,
             })
@@ -202,14 +223,29 @@ def handle_download(req: dict[str, Any]) -> None:
     }
     ext = ext_map[fmt]
     final_path = out_dir / f"{req['job_id']}.{ext}"
-    cmd = build_ffmpeg_post_args(
-        raw_file, final_path, mode, fmt, quality,
-        embed_metadata=bool(req.get("embed_metadata", True)),
-        title=info.get("title") or "",
-        artist=info.get("uploader") or info.get("channel") or "",
-    )
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    raw_file.unlink(missing_ok=True)
+    thumb_path: Path | None = None
+    embed = bool(req.get("embed_metadata", True))
+    if mode == "audio" and embed and fmt in {"mp3", "m4a", "flac"} and info.get("thumbnail"):
+        cand = out_dir / f"{req['job_id']}_thumb.img"
+        try:
+            with urllib.request.urlopen(info["thumbnail"], timeout=10) as resp:
+                cand.write_bytes(resp.read())
+            thumb_path = cand
+        except Exception:
+            cand.unlink(missing_ok=True)
+    try:
+        cmd = build_ffmpeg_post_args(
+            raw_file, final_path, mode, fmt, quality,
+            embed_metadata=embed,
+            title=info.get("title") or "",
+            artist=info.get("uploader") or info.get("channel") or "",
+            thumb_path=thumb_path,
+        )
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    finally:
+        raw_file.unlink(missing_ok=True)
+        if thumb_path:
+            thumb_path.unlink(missing_ok=True)
     emit({
         "type": "result",
         "data": {
@@ -222,6 +258,7 @@ def handle_download(req: dict[str, Any]) -> None:
 
 def main() -> None:
     req = json.loads(sys.stdin.read())
+    sys.stdout = sys.stderr
     try:
         if req["action"] == "inspect":
             handle_inspect(req)

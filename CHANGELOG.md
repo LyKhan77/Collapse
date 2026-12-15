@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+### Fixed
+- Isolated worker `stdout` JSON-lines IPC from stray `yt-dlp` output and ignored non-JSON lines in `media_runner.py`.
+- Enabled `js_runtimes: {"node": {}, "deno": {}}` and `noprogress: True` in `worker.py` so YouTube JS challenges use the bundled Node runtime and HLS fragment progress reports cleanly.
+- Added catch-all `Exception` handling in `JobManager._run` so unexpected worker failures never leave a job stuck at `downloading 0%`.
+- Downloaded best-effort thumbnail in `worker.py` to embed cover art on `MP3`, `M4A`, and `FLAC` outputs.
+
 ## [1.0.0] - 2026-12-15
 ### Added
 - Multi-stage `Dockerfile` (`node:22-alpine` UI build → `python:3.12-slim` + `ffmpeg` + `nodejs` runtime + `/api/health` `HEALTHCHECK`).

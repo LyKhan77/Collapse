@@ -15,6 +15,16 @@ class WorkerError(RuntimeError):
         self.message = message
 
 
+def _parse_worker_line(line: bytes) -> dict[str, Any] | None:
+    text = line.decode(errors="ignore").strip()
+    if not text or not text.startswith("{"):
+        return None
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
+
+
 def _worker_env(pydeps_dir: Path) -> dict[str, str]:
     env = os.environ.copy()
     existing = env.get("PYTHONPATH", "")
@@ -61,6 +71,7 @@ async def run_worker(
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
         env=_worker_env(pydeps_dir),
+        limit=1024 * 1024,
         **kwargs,
     )
     if register_proc:
@@ -77,7 +88,9 @@ async def run_worker(
             line = await proc.stdout.readline()
             if not line:
                 break
-            msg = json.loads(line.decode().strip())
+            msg = _parse_worker_line(line)
+            if msg is None:
+                continue
             if msg["type"] == "result":
                 result = msg["data"]
             elif msg["type"] == "error":
@@ -85,6 +98,7 @@ async def run_worker(
             elif on_event:
                 await on_event(msg)
         await proc.wait()
+        stderr_tail = (await proc.stderr.read()).decode(errors="ignore").strip()[-300:] if proc.stderr else ""
     finally:
         if register_proc:
             register_proc(None)
@@ -92,5 +106,5 @@ async def run_worker(
     if error:
         raise WorkerError(error["code"], error["message"])
     if result is None:
-        raise WorkerError("EXTRACTION_FAILED", "Worker exited without result.")
+        raise WorkerError("EXTRACTION_FAILED", stderr_tail or "Worker exited without result.")
     return result

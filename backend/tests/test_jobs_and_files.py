@@ -81,3 +81,24 @@ def test_file_range_download_retry_and_path_traversal(tmp_path, monkeypatch):
         rr = client.post("/api/jobs/fail1/retry")
         assert rr.status_code == 202
         assert rr.json()["job"]["status"] == "queued"
+
+
+async def test_job_manager_marks_failed_on_unexpected_exception(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    s = Settings.from_env()
+    db = Database(s.db_path)
+    db.init()
+    jm = JobManager(s, db)
+
+    async def boom(*args, **kwargs):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr("app.jobs.run_worker", boom)
+    job = await jm.enqueue(
+        {"url": "https://youtu.be/x", "mode": "audio", "format": "mp3", "quality": "192"},
+        title="Test", site="YouTube",
+    )
+    await jm._tasks[job["id"]]
+    saved = db.get_job(job["id"])
+    assert saved["status"] == "failed"
+    assert saved["error_code"] == "INTERNAL_ERROR"
