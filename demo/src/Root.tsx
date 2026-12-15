@@ -10,7 +10,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Social16x9"
         component={SocialDemo}
-        durationInFrames={1680}
+        durationInFrames={1320}
         fps={60}
         width={1920}
         height={1080}
@@ -19,7 +19,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Social9x16"
         component={SocialDemo}
-        durationInFrames={1680}
+        durationInFrames={1320}
         fps={60}
         width={1080}
         height={1920}
