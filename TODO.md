@@ -3,23 +3,23 @@
 > Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 > This file is overwritten explicitly on every task transition.
 
-**Current Version:** `0.1.0` → Target `0.2.0`
-**Active Slice:** Slice 2 (`v0.2.0`) — URL Inspect, Media Composer & Instant Thumbnail Download
+**Current Version:** `0.2.0` → Target `0.3.0`
+**Active Slice:** Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads
 
 ---
 
 ## Slice 1 (`v0.1.0`) — Foundation, Auth Gate & Dark Monochrome Shell `[x]`
 - [x] Backend: `pyproject.toml`, `config.py`, `db.py`, `security.py`, `routes/auth.py`, `main.py`
-- [x] Backend tests: 7 passed (`test_config.py`, `test_db.py`, `test_security.py`, `test_api.py`)
-- [x] Frontend: Vite/React/TS scaffold, `theme.css`, `Icons.tsx`, `BackgroundField.tsx`, `Header.tsx`, `LockScreen.tsx`, `api/client.ts` (`npm run build` OK)
+- [x] Backend tests: 7 passed
+- [x] Frontend: Vite/React/TS scaffold, `theme.css`, `Icons.tsx`, `BackgroundField.tsx`, `Header.tsx`, `LockScreen.tsx`, `api/client.ts`
 
-## Slice 2 (`v0.2.0`) — URL Inspect, Media Composer & Instant Thumbnail Download `[~]`
-- [~] Backend: `inspect_cache.py`, `worker.py` (inspect + ffmpeg post-args), `media_runner.py`, `routes/media.py`
-- [ ] Backend tests: `conftest.py`, `test_worker_ffmpeg.py`, media/thumbnail/SSRF tests in `test_api.py`
-- [ ] Frontend: `format.ts`, `UrlInput.tsx`, `Composer.tsx` + `format.test.ts`, `Composer.test.tsx`
+## Slice 2 (`v0.2.0`) — URL Inspect, Media Composer & Instant Thumbnail Download `[x]`
+- [x] Backend: `inspect_cache.py`, `worker.py`, `media_runner.py`, `routes/media.py`
+- [x] Backend tests: 11 passed (real `ffmpeg` + SSRF + thumbnail PNG)
+- [x] Frontend: `format.ts`, `UrlInput.tsx`, `Composer.tsx` (3 Vitest tests + build OK)
 
-## Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads `[ ]`
-- [ ] Backend: `worker.py` (`handle_download`), `jobs.py` (`JobManager`, `EventBus`, Janitor), `routes/jobs.py`
+## Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads `[~]`
+- [~] Backend: `jobs.py` (`JobManager`, `EventBus`, Janitor), `routes/jobs.py`, `main.py` janitor loop
 - [ ] Backend tests: `test_jobs_and_files.py` (TTL, quota eviction, Range 206, retry)
 - [ ] Frontend: `QueueList.tsx`, SSE `/api/events` sync, background speed reactivity
 

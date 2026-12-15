@@ -7,7 +7,8 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings
 from app.db import Database
-from app.routes import auth
+from app.inspect_cache import InspectCache
+from app.routes import auth, media
 from app.security import AuthManager, RateLimiter
 
 
@@ -34,6 +35,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         app.state.db = db
         app.state.auth = AuthManager(cfg.app_password, cfg.secret_file)
         app.state.rate_limiter = RateLimiter()
+        app.state.inspect_cache = InspectCache()
         print(f"Collapse listening on http://localhost:{cfg.port} and http://{_lan_ip()}:{cfg.port}")
         yield
 
@@ -51,6 +53,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         return await call_next(request)
 
     app.include_router(auth.router)
+    app.include_router(media.router)
 
     static_dir = Path(__file__).parent / "static"
     if static_dir.exists() and (static_dir / "assets").exists():

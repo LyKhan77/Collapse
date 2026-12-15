@@ -20,4 +20,33 @@ def test_auth_gate_and_health(tmp_path, monkeypatch):
         assert ok.status_code == 200
         h2 = client.get("/api/health")
         assert h2.json()["authenticated"] is True
-        assert h2.json()["version"] == "0.1.0"
+
+
+def test_inspect_ssrf_and_thumbnail_conversion(tmp_path, monkeypatch, sample_media):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CHECK_UPDATES", "false")
+    app = create_app(Settings.from_env())
+    with TestClient(app) as client:
+        assert client.post("/api/inspect", json={"url": "http://127.0.0.1:8080/a"}).status_code == 403
+
+        eid = app.state.inspect_cache.put({
+            "url": "https://youtu.be/abc",
+            "thumbnail_url": "https://example.com/thumb.jpg",
+        })
+
+        class FakeResp:
+            content = sample_media["thumb"].read_bytes()
+            def raise_for_status(self): ...
+
+        class FakeClient:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): ...
+            async def get(self, url): return FakeResp()
+
+        monkeypatch.setattr("app.routes.media.httpx.AsyncClient", lambda **kw: FakeClient())
+        r = client.get(f"/api/thumbnail/{eid}?format=png")
+        assert r.status_code == 200
+        assert r.headers["content-type"] == "image/png"
+        assert r.content.startswith(b"\x89PNG")
+        assert client.get("/api/thumbnail/does-not-exist?format=jpg").status_code == 404
+

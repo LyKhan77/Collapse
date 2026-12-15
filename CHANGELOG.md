@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+### Added
+- Ephemeral `InspectCache` (`inspect_cache.py`, 30m TTL) + isolated `yt-dlp` worker (`worker.py`, `media_runner.py`).
+- `POST /api/inspect`, `GET /api/preview/{inspect_id}` (Range + upstream headers), and `GET /api/thumbnail/{inspect_id}?format=jpg|png|webp` (on-the-fly `ffmpeg` conversion).
+- Frontend `UrlInput` (HTTP-LAN Paste fallback, skeleton, inline `BOT_CHECK` recovery) and `Composer` (4 output tabs, `MP4 Universal`/`Original`/MKV/WebM, WAV cover-art auto-disable, live spec summary).
+- Real `ffmpeg` synthetic fixture tests (`conftest.py`, `test_worker_ffmpeg.py`) and Vitest unit tests (`format.test.ts`, `Composer.test.tsx`).
+
 ## [0.1.0] - 2026-12-15
 ### Added
 - Backend FastAPI scaffold (`backend/app/config.py`, `db.py`, `security.py`, `routes/auth.py`, `main.py`) with SQLite WAL persistence, SSRF DNS guard, filename sanitizer, and HMAC-SHA256 session cookie auth (`APP_PASSWORD`).
