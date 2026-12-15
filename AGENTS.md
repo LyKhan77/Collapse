@@ -26,7 +26,7 @@ Guidance for coding agents working in **Collapse**.
 - **Audio:** `MP3` (128/192/320), `M4A` (128/160/256), `OPUS` (128/160/256), `FLAC`, `WAV` — metadata/cover art auto-disabled on `WAV`.
 - **Instant Thumbnail:** Direct on-the-fly `ffmpeg` conversion (`JPG`/`PNG`/`WebP`) via `GET /api/thumbnail/{inspect_id}`.
 - **Synchronized Trim Player:** YouTube IFrame API (`playsinline=1`), `/api/preview/{inspect_id}` proxy, or timeline fallback with 44px touch handles, `Set in [I]`, `Set out [O]`, `Loop`, and ±0.5s precision cuts.
-- **Queue, SSE & Cache:** `MAX_JOBS` parallel semaphore, live SSE progress, `Retry`, HTTP `Range` downloads, and 5-minute TTL + `MAX_STORAGE_GB` janitor.
+- **Queue, SSE & Cache:** `MAX_JOBS` parallel semaphore, live SSE progress, `Retry`, HTTP `Range` downloads, and a 1/6/24h file TTL (default 6h) enforced with `MAX_STORAGE_GB` by a janitor that runs every 5 minutes.
 - **Local Engine Health:** 7-day SQLite success/failure stats, `degraded` detection on ≥2 consecutive failures, pull-only 24h PyPI check (offline fail-silent), and persistent `/data/pydeps` atomic 1-click update + rollback (`ENABLE_SELF_UPDATE`).
 - **Optional Auth & LAN-First:** `APP_PASSWORD` HMAC-SHA256 30-day session cookie (adaptive `Secure` flag for HTTP LAN vs HTTPS), `16px` mobile inputs, and non-HTTPS clipboard fallbacks.
 
@@ -45,7 +45,8 @@ Collapse/
 ├── frontend/
 │   ├── package.json, tsconfig.json, vite.config.ts, index.html
 │   └── src/ (App.tsx, types.ts, api/client.ts, utils/format.ts, styles/theme.css, components/)
-├── docs/ (PRD.md, superpowers/specs/)
+├── demo/ (Remotion promo & tutorial videos: src/promo/, src/compositions/)
+├── docs/ (PRD.md, superpowers/specs/, assets/demo.gif)
 ├── mockups/index.html
 ├── Dockerfile, docker-compose.yml, README.md, CHANGELOG.md
 ```
@@ -67,6 +68,9 @@ cd backend; .\.venv\Scripts\uvicorn.exe app.main:app --host 0.0.0.0 --port 8080
 
 # Docker Compose
 docker compose up -d --build
+
+# Promo videos & README GIF (needs temp/Frame - KV.mp3)
+cd demo; npm run music; npm run render:promo16x9; npm run render:promo9x16; npm run render:gif
 ```
 
 ---

@@ -19,7 +19,7 @@ Self-hosted, single-container media converter for YouTube and `yt-dlp`-supported
 
 ## Quick Tutorial
 
-![Collapse Tutorial Demo](docs/assets/demo.gif)
+![Collapse Demo](docs/assets/demo.gif)
 
 1. **Paste & Inspect** — Drop a YouTube, YouTube Music, TikTok, Instagram, or X link to inspect available resolutions and codecs.
 2. **Choose Format & Trim** — Pick `MP4 Universal`, `MP3`, `FLAC`, `Video only`, or `Thumbnail`, and optionally scrub with synchronized playback to mark `Set in [I]` / `Set out [O]`.
@@ -126,9 +126,10 @@ npm run build
 # Render demo videos & README GIF (Remotion v4)
 cd demo
 npm install
-npm run render:tutorial
-npm run render:16x9
-npm run render:9x16
+npm run music              # cut 60s/30s beds from temp/Frame - KV.mp3 (not tracked)
+npm run render:promo16x9   # 60s master for README, LinkedIn, X
+npm run render:promo9x16   # 30s vertical cut for TikTok, IG Reels
+npm run render:gif         # ~12s loop -> docs/assets/demo.gif
 ```
 
 ---

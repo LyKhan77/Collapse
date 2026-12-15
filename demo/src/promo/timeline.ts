@@ -5,35 +5,35 @@ export type SceneId =
 export type Cut = { id: SceneId; sec: number }[];
 export type CutName = "master" | "cut30" | "gif";
 
-// Boundaries follow the music: the track's first hit lands at 2.0 s.
+// Cut points are snapped to the strongest music onset within ±0.3 s (first hit: 2.37 s).
 export const CUTS: Record<CutName, { total: number; scenes: Cut }> = {
   master: {
     total: 60,
     scenes: [
-      { id: "hook", sec: 2 },
-      { id: "reveal", sec: 4 },
-      { id: "paste", sec: 6 },
-      { id: "video", sec: 6.5 },
-      { id: "audio", sec: 6.5 },
-      { id: "trim", sec: 8.5 },
-      { id: "thumb", sec: 4.5 },
-      { id: "queue", sec: 7 },
-      { id: "phone", sec: 6 },
-      { id: "engine", sec: 4.5 },
-      { id: "outro", sec: 4.5 },
+      { id: "hook", sec: 2.37 },
+      { id: "reveal", sec: 3.47 },
+      { id: "paste", sec: 6.14 },
+      { id: "video", sec: 6.76 },
+      { id: "audio", sec: 6.28 },
+      { id: "trim", sec: 8.72 },
+      { id: "thumb", sec: 4.55 },
+      { id: "queue", sec: 6.42 },
+      { id: "phone", sec: 6.29 },
+      { id: "engine", sec: 4.72 },
+      { id: "outro", sec: 4.28 },
     ],
   },
   cut30: {
     total: 30,
     scenes: [
-      { id: "hook", sec: 2 },
-      { id: "reveal", sec: 3 },
-      { id: "paste", sec: 3.5 },
-      { id: "video", sec: 4.5 },
-      { id: "audio", sec: 4.5 },
-      { id: "trim", sec: 5.5 },
-      { id: "phone", sec: 4 },
-      { id: "outro", sec: 3 },
+      { id: "hook", sec: 2.37 },
+      { id: "reveal", sec: 2.82 },
+      { id: "paste", sec: 3.15 },
+      { id: "video", sec: 4.83 },
+      { id: "audio", sec: 4.39 },
+      { id: "trim", sec: 5.58 },
+      { id: "phone", sec: 3.97 },
+      { id: "outro", sec: 2.89 },
     ],
   },
   gif: {

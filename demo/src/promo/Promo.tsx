@@ -37,6 +37,7 @@ export const Promo: React.FC<{ cut: CutName }> = ({ cut }) => {
   const { scenes } = CUTS[cut];
   const loop = cut === "gif";
   let n = 0;
+  let acc = 0;
   return (
     <OrientationContext.Provider value={height > width}>
       <AbsoluteFill style={{ background: C.bg, color: C.text, fontFamily: "var(--sans)", overflow: "hidden" }}>
@@ -44,7 +45,10 @@ export const Promo: React.FC<{ cut: CutName }> = ({ cut }) => {
         {cut !== "gif" && <Audio src={staticFile(cut === "cut30" ? "lofi_cut30.wav" : "lofi_master60.wav")} volume={0.85} />}
         <Series>
           {scenes.map((s, i) => {
-            const d = Math.round(s.sec * fps);
+            // Round cumulative time, not each scene, so frames always add up to the composition length.
+            const from = Math.round(acc * fps);
+            acc += s.sec;
+            const d = Math.round(acc * fps) - from;
             const Scene = SCENES[s.id];
             if (!NON_FEATURE.includes(s.id)) n++;
             return (
