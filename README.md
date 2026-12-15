@@ -21,9 +21,9 @@ Self-hosted, single-container media converter for YouTube and `yt-dlp`-supported
 
 ![Collapse Demo](docs/assets/demo.gif)
 
-1. **Paste & Inspect** — Drop a YouTube, YouTube Music, TikTok, Instagram, or X link to inspect available resolutions and codecs.
-2. **Choose Format & Trim** — Pick `MP4 Universal`, `MP3`, `FLAC`, `Video only`, or `Thumbnail`, and optionally scrub with synchronized playback to mark `Set in [I]` / `Set out [O]`.
-3. **Collapse & Download** — Watch real-time SSE progress, download (with HTTP `Range` resume on mobile), or copy the file link while the TTL cache auto-cleans after 1h / 6h / 24h.
+1. **Paste & Inspect** — Paste a YouTube, YouTube Music, TikTok, Instagram, or X link and click **Inspect** to preview resolutions and codecs.
+2. **Pick Format & Trim** — Choose `MP4 Universal` (H.264 + AAC), `MP3` / `FLAC` / `WAV`, `Video only`, or `Thumbnail`, then toggle **Trim clip** with synced playback (`Set in [I]`, `Set out [O]`, `Loop`, `±0.5s` cut precision).
+3. **Collapse & Download** — Click **Collapse & queue**, watch live SSE progress, and download on desktop or straight to your phone over LAN (`http://<YOUR_LAN_IP>:8080`, HTTP `Range` resume, `1h` / `6h` / `24h` auto-clean TTL).
 
 ---
 
@@ -123,13 +123,14 @@ npm install
 npm test
 npm run build
 
-# Render demo videos & README GIF (Remotion v4)
+# Render promo videos, README tutorial & GIF (Remotion v4)
 cd demo
 npm install
 npm run music              # cut 60s/30s beds from temp/Frame - KV.mp3 (not tracked)
-npm run render:promo16x9   # 60s master for README, LinkedIn, X
+npm run render:promo16x9   # 60s master for LinkedIn, X, YouTube
 npm run render:promo9x16   # 30s vertical cut for TikTok, IG Reels
-npm run render:gif         # ~12s loop -> docs/assets/demo.gif
+npm run render:tutorial    # 15s 1080p 60fps tutorial -> demo/out/readme-tutorial.mp4
+npm run render:gif         # 15s seamless loop -> docs/assets/demo.gif
 ```
 
 ---

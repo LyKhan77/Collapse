@@ -45,7 +45,7 @@ Collapse/
 ├── frontend/
 │   ├── package.json, tsconfig.json, vite.config.ts, index.html
 │   └── src/ (App.tsx, types.ts, api/client.ts, utils/format.ts, styles/theme.css, components/)
-├── demo/ (Remotion promo & tutorial videos: src/promo/, src/compositions/)
+├── demo/ (Remotion promo & README tutorial videos: src/promo/, src/tutorial/, src/compositions/)
 ├── docs/ (PRD.md, superpowers/specs/, assets/demo.gif)
 ├── mockups/index.html
 ├── Dockerfile, docker-compose.yml, README.md, CHANGELOG.md
@@ -69,8 +69,8 @@ cd backend; .\.venv\Scripts\uvicorn.exe app.main:app --host 0.0.0.0 --port 8080
 # Docker Compose
 docker compose up -d --build
 
-# Promo videos & README GIF (needs temp/Frame - KV.mp3)
-cd demo; npm run music; npm run render:promo16x9; npm run render:promo9x16; npm run render:gif
+# Promo videos, README tutorial & GIF (promo music needs temp/Frame - KV.mp3)
+cd demo; npm run music; npm run render:promo16x9; npm run render:promo9x16; npm run render:tutorial; npm run render:gif
 ```
 
 ---

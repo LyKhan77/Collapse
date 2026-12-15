@@ -6,8 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 ## [Unreleased]
 ### Added
 - Remotion promo video (`demo/src/promo/`): 60s 16:9 master (`Promo16x9`, 8 feature chapters) and 30s 9:16 cut (`Promo9x16`) with kinetic captions, a "collapse" line transition, and cuts snapped to the music.
-- `PromoGif` ~12s loop rendered to `docs/assets/demo.gif` for the README hero.
-- `npm run music`, `render:promo16x9`, `render:promo9x16`, `render:gif` scripts in `demo/`.
+- Remotion README tutorial (`demo/src/tutorial/`, `ReadmeTutorialV2`): 15s seamless 3-step walkthrough (`Paste` → `Format & trim` → `Collapse & download` over LAN) with a persistent progress rail, rendered to `demo/out/readme-tutorial.mp4` (1920×1080 @ 60 fps) and `docs/assets/demo.gif` (960×540 @ 15 fps).
+- `npm run music`, `render:promo16x9`, `render:promo9x16`, `render:tutorial`, and `render:gif` scripts in `demo/`.
 
 ## [1.0.2] - 2026-12-15
 ### Fixed
