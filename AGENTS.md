@@ -17,7 +17,7 @@ Guidance for coding agents working in **Collapse**.
 ## 2. Tech Stack
 - **Backend:** Python 3.12, FastAPI, uvicorn (`0.0.0.0:8080`), SQLite WAL (`sqlite3`), `yt-dlp` (isolated subprocess worker), `ffmpeg` / `ffprobe`, `httpx`, `pytest` + `pytest-asyncio`.
 - **Frontend:** React 19, TypeScript, Vite 6, Vitest + `@testing-library/react`, custom CSS Dark Monochrome design system (`IBM Plex Sans` + `JetBrains Mono`).
-- **Packaging:** Multi-stage `Dockerfile` (`node:22-alpine` UI build → `python:3.12-slim` + `ffmpeg` + `nodejs` for YouTube JS challenges) and `docker-compose.yml`.
+- **Packaging:** Multi-stage `Dockerfile` (`node:22-alpine` UI build → `python:3.12-slim` + `ffmpeg` + `deno` for YouTube JS challenges) and `docker-compose.yml`.
 
 ---
 
@@ -89,7 +89,7 @@ docker compose up -d --build
 ---
 
 ## 8. Current State
-See [CHANGELOG.md](CHANGELOG.md) for the authoritative release history and current version (`1.0.0`), and local `TODO.md` for active task tracking.
+See [CHANGELOG.md](CHANGELOG.md) for the authoritative release history and current version (`1.0.2`), and local `TODO.md` for active task tracking.
 
 ---
 

@@ -1,6 +1,6 @@
 services:
   collapse:
-    image: collapse:1.0.1
+    image: collapse:1.0.2
     build: .
     ports:
       - "8080:8080"

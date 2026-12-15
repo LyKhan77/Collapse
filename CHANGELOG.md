@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-15
+### Fixed
+- Replaced unsupported Debian `nodejs` (`20.19.2`) in `Dockerfile` with official `denoland/deno:bin` (`deno`) and `yt-dlp[default]` (`yt-dlp-ejs`) so YouTube signature and n-challenge solving work reliably.
+- Classified `Requested format is not available` as `FORMAT_UNAVAILABLE` in `worker.py` with actionable recovery guidance.
+
 ## [1.0.1] - 2026-12-15
 ### Fixed
 - Isolated worker `stdout` JSON-lines IPC from stray `yt-dlp` output and ignored non-JSON lines in `media_runner.py`.

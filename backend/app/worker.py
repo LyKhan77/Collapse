@@ -25,6 +25,8 @@ def classify_ytdlp_error(msg: str) -> tuple[str, str]:
         return "PRIVATE_OR_DELETED", "This video is private or unavailable."
     if "not available in your country" in low or "geo" in low:
         return "GEO_BLOCKED", "This video is geo-blocked from this server location."
+    if "requested format is not available" in low:
+        return "FORMAT_UNAVAILABLE", "No downloadable formats returned by source. Check cookies.txt or update yt-dlp."
     return "EXTRACTION_FAILED", msg.strip()[:300] or "Failed to extract media."
 
 

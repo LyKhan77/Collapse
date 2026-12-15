@@ -16,6 +16,7 @@ def test_inspect_cache_ttl():
 def test_error_classifier():
     assert classify_ytdlp_error("Sign in to confirm you're not a bot")[0] == "BOT_CHECK"
     assert classify_ytdlp_error("This live event will begin in 2 hours")[0] == "LIVE_UNSUPPORTED"
+    assert classify_ytdlp_error("ERROR: Requested format is not available")[0] == "FORMAT_UNAVAILABLE"
 
 
 def test_real_ffmpeg_trim_and_mp3_cover_art(sample_media, tmp_path):
