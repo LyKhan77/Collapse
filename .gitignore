@@ -8,3 +8,5 @@ backend/app/static/
 data/
 .env
 .playwright-mcp/
+TODO.md
+docs/superpowers/plans/
