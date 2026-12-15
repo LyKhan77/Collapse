@@ -11,6 +11,9 @@ data/
 TODO.md
 docs/superpowers/plans/
 demo/out/
+demo/qa/
 demo/node_modules/
 demo/public/lofi_*
 temp/.superpowers/
+temp/
+.remotion/

@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { ReadmeTutorial } from "./compositions/ReadmeTutorial";
 import { SocialDemo } from "./compositions/SocialDemo";
 import { Promo } from "./promo/Promo";
+import { ReadmeTutorialV2, TUTORIAL_FPS, TUTORIAL_FRAMES } from "./tutorial/ReadmeTutorialV2";
 import "./styles.css";
 
 export const RemotionRoot: React.FC = () => {
@@ -37,6 +38,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Promo16x9" component={Promo} durationInFrames={3600} fps={60} width={1920} height={1080} defaultProps={{ cut: "master" as const }} />
       <Composition id="Promo9x16" component={Promo} durationInFrames={1800} fps={60} width={1080} height={1920} defaultProps={{ cut: "cut30" as const }} />
       <Composition id="PromoGif" component={Promo} durationInFrames={720} fps={60} width={1920} height={1080} defaultProps={{ cut: "gif" as const }} />
+      <Composition id="ReadmeTutorialV2" component={ReadmeTutorialV2} durationInFrames={TUTORIAL_FRAMES} fps={TUTORIAL_FPS} width={1920} height={1080} />
     </>
   );
 };

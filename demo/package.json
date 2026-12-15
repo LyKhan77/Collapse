@@ -7,11 +7,11 @@
     "studio": "remotion studio",
     "render:16x9": "remotion render src/index.ts Social16x9 out/collapse-social-16x9.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "render:9x16": "remotion render src/index.ts Social9x16 out/collapse-social-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
-    "render:tutorial": "remotion render src/index.ts ReadmeTutorial out/readme-tutorial.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:tutorial": "remotion render src/index.ts ReadmeTutorialV2 out/readme-tutorial.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "music": "ffmpeg -v error -y -ss 20 -t 60 -i \"../temp/Frame - KV.mp3\" -af \"afade=t=in:d=0.3,afade=t=out:st=57.5:d=2.5\" -ar 48000 public/lofi_master60.wav && ffmpeg -v error -y -ss 20 -t 30 -i \"../temp/Frame - KV.mp3\" -af \"afade=t=in:d=0.3,afade=t=out:st=28:d=2\" -ar 48000 public/lofi_cut30.wav",
     "render:promo16x9": "remotion render src/index.ts Promo16x9 out/collapse-promo-16x9.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
     "render:promo9x16": "remotion render src/index.ts Promo9x16 out/collapse-promo-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
-    "render:gif": "remotion render src/index.ts PromoGif out/promo-gif.mp4 --codec=h264 --crf=16 --scale=0.5 && ffmpeg -v error -y -i out/promo-gif.mp4 -vf \"fps=15,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 ../docs/assets/demo.gif"
+    "render:gif": "remotion render src/index.ts ReadmeTutorialV2 out/readme-tutorial-gif.mp4 --codec=h264 --crf=16 --scale=0.5 && ffmpeg -v error -y -i out/readme-tutorial-gif.mp4 -an -vf \"fps=15,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle\" -loop 0 ../docs/assets/demo.gif"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.280",
