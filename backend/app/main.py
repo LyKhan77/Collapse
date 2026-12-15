@@ -1,0 +1,66 @@
+from contextlib import asynccontextmanager
+from pathlib import Path
+import socket
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from app.config import Settings
+from app.db import Database
+from app.routes import auth
+from app.security import AuthManager, RateLimiter
+
+
+def _lan_ip() -> str:
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+
+
+def create_app(cfg: Settings | None = None) -> FastAPI:
+    cfg = cfg or Settings.from_env()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        cfg.data_dir.mkdir(parents=True, exist_ok=True)
+        cfg.files_dir.mkdir(parents=True, exist_ok=True)
+        db = Database(cfg.db_path)
+        db.init()
+        db.mark_interrupted_jobs()
+        app.state.settings = cfg
+        app.state.db = db
+        app.state.auth = AuthManager(cfg.app_password, cfg.secret_file)
+        app.state.rate_limiter = RateLimiter()
+        print(f"Collapse listening on http://localhost:{cfg.port} and http://{_lan_ip()}:{cfg.port}")
+        yield
+
+    app = FastAPI(title="Collapse", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def auth_gate(request: Request, call_next):
+        p = request.url.path
+        protected = p.startswith("/files/") or (
+            p.startswith("/api/") and p not in {"/api/health", "/api/auth/login", "/api/auth/logout"}
+        )
+        if protected and request.app.state.auth.enabled:
+            if not request.app.state.auth.verify_token(request.cookies.get("collapse_session")):
+                return JSONResponse({"detail": "Authentication required."}, status_code=401)
+        return await call_next(request)
+
+    app.include_router(auth.router)
+
+    static_dir = Path(__file__).parent / "static"
+    if static_dir.exists() and (static_dir / "assets").exists():
+        app.mount("/assets", StaticFiles(directory=static_dir / "assets"), name="assets")
+
+        @app.get("/{full_path:path}")
+        def spa_fallback(full_path: str):
+            return FileResponse(static_dir / "index.html")
+
+    return app
+
+
+app = create_app()
