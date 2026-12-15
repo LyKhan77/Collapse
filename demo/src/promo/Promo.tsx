@@ -11,8 +11,10 @@ import { Paste } from "./scenes/Paste";
 import { Video } from "./scenes/Video";
 import { Audio as AudioScene } from "./scenes/Audio";
 import { Trim } from "./scenes/Trim";
-
-const Todo: React.FC<SceneProps> = () => null;
+import { Thumb } from "./scenes/Thumb";
+import { Queue } from "./scenes/Queue";
+import { Phone } from "./scenes/Phone";
+import { Engine } from "./scenes/Engine";
 
 const SCENES: Record<SceneId, React.FC<SceneProps>> = {
   hook: Hook,
@@ -21,10 +23,10 @@ const SCENES: Record<SceneId, React.FC<SceneProps>> = {
   video: Video,
   audio: AudioScene,
   trim: Trim,
-  thumb: Todo,
-  queue: Todo,
-  phone: Todo,
-  engine: Todo,
+  thumb: Thumb,
+  queue: Queue,
+  phone: Phone,
+  engine: Engine,
   outro: Outro,
 };
 

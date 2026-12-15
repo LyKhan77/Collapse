@@ -103,7 +103,7 @@ export const Hook: React.FC<SceneProps> = ({ dur }) => {
                 }}
               >
                 {t}
-                <div style={{ position: "absolute", left: -8, top: "54%", height: 7, width: `calc(${strike * 100}% + 16px)`, background: C.text, borderRadius: 4 }} />
+                <div style={{ position: "absolute", left: -8, top: "54%", height: 7, width: `calc(${strike * 100}% + ${strike * 16}px)`, background: C.text, borderRadius: 4 }} />
               </div>
             );
           })}
