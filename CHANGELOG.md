@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+### Added
+- `EngineService` (`engine.py`) with 100% local 7-day health stats, consecutive failure (`degraded`) detection, pull-only 24h PyPI checker (offline fail-silent), and staging + atomic swap to `/data/pydeps` + rollback.
+- `routes/settings.py` (`/api/settings`, `/api/settings/cookies` `0600`, `/api/settings/purge`, `/api/engine/status`, `/api/engine/check-update`, `/api/engine/update`).
+- `SettingsDrawer.tsx` wired to `Header` status pill and `BOT_CHECK` recovery alert (`Open settings`), respecting `ENABLE_SELF_UPDATE=false` with clear instructions.
+- `test_engine.py` verifying offline fail-silent checks, `/data/pydeps` rollback, `403` when self-update disabled, cookies upload/delete, and TTL validation.
+
 ## [0.4.0] - 2026-12-15
 ### Added
 - `TrimPlayer.tsx` supporting YouTube IFrame Player API (`playsinline=1`), `<video playsInline src="/api/preview/{inspect_id}">`, and timeline fallback synchronized with a 44px touch-hitbox dual-handle scrubber, playhead needle, `Play/Pause`, `-5s/+5s`, `Set in [I]`, `Set out [O]`, and `Loop`.

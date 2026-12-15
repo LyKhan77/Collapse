@@ -6,6 +6,7 @@ import { Header } from "./components/Header";
 import { Icon, IconSprite } from "./components/Icons";
 import { LockScreen } from "./components/LockScreen";
 import { QueueList } from "./components/QueueList";
+import { SettingsDrawer } from "./components/SettingsDrawer";
 import { UrlInput } from "./components/UrlInput";
 import type { HealthResponse, InspectMedia, JobItem, StorageSummary } from "./types";
 import { fmtBytes } from "./utils/format";
@@ -23,6 +24,7 @@ export function App() {
     quota_bytes: 10 * 1024 * 1024 * 1024,
     ttl_hours: 6,
   });
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
 
   const toast = (msg: string) => {
@@ -125,7 +127,7 @@ export function App() {
             degraded={health?.engine_status === "degraded"}
             updateAvailable={health?.update_available}
             authRequired={Boolean(health?.auth_required)}
-            onOpenSettings={() => toast("Settings drawer coming in Slice 5")}
+            onOpenSettings={() => setSettingsOpen(true)}
             onLogout={logout}
           />
           <main>
@@ -145,7 +147,7 @@ export function App() {
                 setInspectErr(null);
                 setMedia(null);
               }}
-              onOpenSettings={() => toast("Settings drawer coming in Slice 5")}
+              onOpenSettings={() => setSettingsOpen(true)}
               onToast={toast}
             />
             {media && (
@@ -178,9 +180,17 @@ export function App() {
             />
             <footer>
               <span>Collapse. Heavy streams, distilled locally</span>
-              <span className="mono">v{health?.version || "0.3.0"}</span>
+              <span className="mono">v{health?.version || "0.5.0"}</span>
             </footer>
           </main>
+          <SettingsDrawer
+            open={settingsOpen}
+            onClose={() => setSettingsOpen(false)}
+            onToast={toast}
+            onChanged={() => {
+              void loadWorkspace().catch(() => {});
+            }}
+          />
         </>
       )}
       <div className={`toast ${toastMsg ? "on" : ""}`} role="status" aria-live="polite">

@@ -8,9 +8,10 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings
 from app.db import Database
+from app.engine import EngineService
 from app.inspect_cache import InspectCache
 from app.jobs import JobManager
-from app.routes import auth, jobs, media
+from app.routes import auth, jobs, media, settings as settings_routes
 from app.security import AuthManager, RateLimiter
 
 
@@ -34,9 +35,11 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         db.init()
         db.mark_interrupted_jobs()
         jm = JobManager(cfg, db)
+        eng = EngineService(cfg, db)
         app.state.settings = cfg
         app.state.db = db
         app.state.jobs = jm
+        app.state.engine = eng
         app.state.auth = AuthManager(cfg.app_password, cfg.secret_file)
         app.state.rate_limiter = RateLimiter()
         app.state.inspect_cache = InspectCache()
@@ -47,11 +50,18 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
                 await jm.run_janitor_once()
                 await asyncio.sleep(300)
 
+        async def update_loop() -> None:
+            while True:
+                await eng.check_update()
+                await asyncio.sleep(86400)
+
         t_janitor = asyncio.create_task(janitor_loop())
+        t_updates = asyncio.create_task(update_loop())
         try:
             yield
         finally:
             t_janitor.cancel()
+            t_updates.cancel()
             await jm.shutdown()
 
     app = FastAPI(title="Collapse", lifespan=lifespan)
@@ -70,6 +80,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(media.router)
     app.include_router(jobs.router)
+    app.include_router(settings_routes.router)
 
     static_dir = Path(__file__).parent / "static"
     if static_dir.exists() and (static_dir / "assets").exists():

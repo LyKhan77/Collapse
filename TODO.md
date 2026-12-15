@@ -3,8 +3,8 @@
 > Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 > This file is overwritten explicitly on every task transition.
 
-**Current Version:** `0.4.0` → Target `0.5.0`
-**Active Slice:** Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer
+**Current Version:** `0.5.0` → Target `1.0.0`
+**Active Slice:** Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification
 
 ---
 
@@ -27,10 +27,10 @@
 - [x] Backend: 14 passed (`test_trim_validation_rejects_short_clips` + real `ffmpeg` ±0.5s)
 - [x] Frontend: `TrimPlayer.tsx` (YT IFrame / `<video playsinline>` / fallback + 44px scrubber) + `Composer` (4 Vitest tests + build OK)
 
-## Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer `[~]`
-- [~] Backend: `engine.py`, `routes/settings.py`, daily update loop, `test_engine.py`
-- [ ] Frontend: `SettingsDrawer.tsx`, Engine Health 7d, cookies upload/remove, storage/TTL
+## Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer `[x]`
+- [x] Backend: `engine.py`, `routes/settings.py`, daily update loop, `test_engine.py` (17 passed)
+- [x] Frontend: `SettingsDrawer.tsx`, Engine Health 7d, cookies upload/remove, storage/TTL (build OK)
 
-## Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification `[ ]`
-- [ ] Root: `Dockerfile`, `docker-compose.yml`, `README.md`
+## Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification `[~]`
+- [~] Root: `Dockerfile`, `docker-compose.yml`, `README.md`, bump `1.0.0`
 - [ ] Verification: `pytest`, `vitest`, `npm run build`, live FastAPI + Playwright (1440×900 & 375×812), `docker compose build`
