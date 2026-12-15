@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+### Added
+- `JobManager` (`jobs.py`) with `asyncio.Semaphore(MAX_JOBS)`, `EventBus` SSE pub/sub, and 5-minute TTL/storage-quota janitor.
+- `routes/jobs.py` (`/api/jobs`, `/api/jobs/{id}/retry`, `/api/jobs/completed`, `/api/events`, and `/files/{id}` with `Content-Disposition: attachment` and HTTP `Range`).
+- `QueueList.tsx` with live SSE progress, Download, HTTP-LAN Copy link fallback, Retry, Cancel/Delete, Clear finished, and background lattice speed reactivity.
+- Integration tests (`test_jobs_and_files.py`) for TTL expiry, oldest-first quota eviction, HTTP `206` Range downloads, path traversal rejection, and retry.
+
 ## [0.2.0] - 2026-12-15
 ### Added
 - Ephemeral `InspectCache` (`inspect_cache.py`, 30m TTL) + isolated `yt-dlp` worker (`worker.py`, `media_runner.py`).

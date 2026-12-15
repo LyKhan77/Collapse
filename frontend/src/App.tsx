@@ -5,8 +5,10 @@ import { Composer } from "./components/Composer";
 import { Header } from "./components/Header";
 import { Icon, IconSprite } from "./components/Icons";
 import { LockScreen } from "./components/LockScreen";
+import { QueueList } from "./components/QueueList";
 import { UrlInput } from "./components/UrlInput";
-import type { HealthResponse, InspectMedia } from "./types";
+import type { HealthResponse, InspectMedia, JobItem, StorageSummary } from "./types";
+import { fmtBytes } from "./utils/format";
 
 export function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -15,6 +17,12 @@ export function App() {
   const [inspecting, setInspecting] = useState(false);
   const [inspectErr, setInspectErr] = useState<{ title: string; message: string; isBotCheck?: boolean } | null>(null);
   const [media, setMedia] = useState<InspectMedia | null>(null);
+  const [jobs, setJobs] = useState<JobItem[]>([]);
+  const [storage, setStorage] = useState<StorageSummary>({
+    used_bytes: 0,
+    quota_bytes: 10 * 1024 * 1024 * 1024,
+    ttl_hours: 6,
+  });
   const [toastMsg, setToastMsg] = useState("");
 
   const toast = (msg: string) => {
@@ -22,15 +30,44 @@ export function App() {
     setTimeout(() => setToastMsg((cur) => (cur === msg ? "" : cur)), 2400);
   };
 
-  const loadHealth = async () => {
+  const loadWorkspace = async () => {
     const h = await apiFetch<HealthResponse>("/api/health");
     setHealth(h);
-    setLocked(Boolean(h.auth_required && !h.authenticated));
+    const isLocked = Boolean(h.auth_required && !h.authenticated);
+    setLocked(isLocked);
+    if (!isLocked) {
+      const data = await apiFetch<{ jobs: JobItem[]; storage: StorageSummary }>("/api/jobs");
+      setJobs(data.jobs);
+      setStorage(data.storage);
+    }
   };
 
   useEffect(() => {
-    loadHealth().catch(() => {});
+    loadWorkspace().catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (locked) return;
+    const es = new EventSource("/api/events");
+    es.addEventListener("job.updated", (ev) => {
+      const item = JSON.parse((ev as MessageEvent).data) as JobItem;
+      setJobs((prev) => {
+        const idx = prev.findIndex((j) => j.id === item.id);
+        if (idx === -1) return [item, ...prev];
+        const next = [...prev];
+        next[idx] = item;
+        return next;
+      });
+    });
+    es.addEventListener("job.deleted", (ev) => {
+      const { id } = JSON.parse((ev as MessageEvent).data) as { id: string };
+      setJobs((prev) => prev.filter((j) => j.id !== id));
+    });
+    es.addEventListener("storage.updated", (ev) => {
+      setStorage(JSON.parse((ev as MessageEvent).data) as StorageSummary);
+    });
+    return () => es.close();
+  }, [locked]);
 
   const inspect = async (rawUrl: string) => {
     if (!rawUrl) {
@@ -61,22 +98,30 @@ export function App() {
     }
   };
 
+  const enqueueJob = async (payload: Parameters<typeof Composer>[0]["onSubmit"] extends (p: infer P) => Promise<void> ? P : never) => {
+    await apiFetch("/api/jobs", { method: "POST", body: JSON.stringify(payload) });
+    toast("Added to queue");
+  };
+
   const logout = async () => {
     await apiFetch("/api/auth/logout", { method: "POST" });
     setLocked(true);
   };
 
+  const activeJobs = jobs.filter((j) => j.status === "downloading" || j.status === "encoding").length;
+  const storageLabel = `${fmtBytes(storage.used_bytes)} / ${fmtBytes(storage.quota_bytes)}`;
+
   return (
     <>
       <IconSprite />
-      <BackgroundField activeJobs={0} />
+      <BackgroundField activeJobs={activeJobs} />
       {locked ? (
-        <LockScreen onUnlocked={() => loadHealth()} />
+        <LockScreen onUnlocked={() => loadWorkspace()} />
       ) : (
         <>
           <Header
             ytdlpVersion={health?.ytdlp_version}
-            storageLabel="0.0 / 10 GB"
+            storageLabel={storageLabel}
             degraded={health?.engine_status === "degraded"}
             updateAvailable={health?.update_available}
             authRequired={Boolean(health?.auth_required)}
@@ -106,9 +151,7 @@ export function App() {
             {media && (
               <Composer
                 media={media}
-                onSubmit={async () => {
-                  toast("Queue coming in Slice 3");
-                }}
+                onSubmit={enqueueJob}
                 onDismiss={() => {
                   setMedia(null);
                   setUrlVal("");
@@ -116,9 +159,26 @@ export function App() {
                 onToast={toast}
               />
             )}
+            <QueueList
+              jobs={jobs}
+              ttlHours={storage.ttl_hours}
+              onCancelOrDelete={async (id) => {
+                await apiFetch(`/api/jobs/${id}`, { method: "DELETE" });
+                toast("Removed");
+              }}
+              onRetry={async (id) => {
+                await apiFetch(`/api/jobs/${id}/retry`, { method: "POST" });
+                toast("Retrying job");
+              }}
+              onClearFinished={async () => {
+                await apiFetch("/api/jobs/completed", { method: "DELETE" });
+                toast("Cleared finished");
+              }}
+              onToast={toast}
+            />
             <footer>
               <span>Collapse. Heavy streams, distilled locally</span>
-              <span className="mono">v{health?.version || "0.2.0"}</span>
+              <span className="mono">v{health?.version || "0.3.0"}</span>
             </footer>
           </main>
         </>

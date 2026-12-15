@@ -3,8 +3,8 @@
 > Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 > This file is overwritten explicitly on every task transition.
 
-**Current Version:** `0.2.0` → Target `0.3.0`
-**Active Slice:** Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads
+**Current Version:** `0.3.0` → Target `0.4.0`
+**Active Slice:** Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts
 
 ---
 
@@ -18,13 +18,13 @@
 - [x] Backend tests: 11 passed (real `ffmpeg` + SSRF + thumbnail PNG)
 - [x] Frontend: `format.ts`, `UrlInput.tsx`, `Composer.tsx` (3 Vitest tests + build OK)
 
-## Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads `[~]`
-- [~] Backend: `jobs.py` (`JobManager`, `EventBus`, Janitor), `routes/jobs.py`, `main.py` janitor loop
-- [ ] Backend tests: `test_jobs_and_files.py` (TTL, quota eviction, Range 206, retry)
-- [ ] Frontend: `QueueList.tsx`, SSE `/api/events` sync, background speed reactivity
+## Slice 3 (`v0.3.0`) — Conversion Queue, Real-Time SSE, Retry & Range File Downloads `[x]`
+- [x] Backend: `jobs.py` (`JobManager`, `EventBus`, Janitor), `routes/jobs.py`, `main.py` janitor loop
+- [x] Backend tests: 13 passed (`test_jobs_and_files.py`: TTL, quota eviction, Range 206, retry)
+- [x] Frontend: `QueueList.tsx`, SSE `/api/events` sync, background speed reactivity (build OK)
 
-## Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts `[ ]`
-- [ ] Backend: precision Trim verification (`ffmpeg` ±0.5s duration + `<2s` validation)
+## Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts `[~]`
+- [~] Backend: precision Trim verification (`ffmpeg` ±0.5s duration + `<2s` validation)
 - [ ] Frontend: `TrimPlayer.tsx` (YouTube IFrame / `<video playsinline>` / fallback + 44px scrubber) + `Composer` integration
 
 ## Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer `[ ]`
