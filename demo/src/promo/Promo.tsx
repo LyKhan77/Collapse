@@ -1,0 +1,56 @@
+import React from "react";
+import { AbsoluteFill, Audio, Series, staticFile, useVideoConfig } from "remotion";
+import { LatticeBg } from "../components/LatticeBg";
+import { CollapseWipe, OrientationContext, type SceneProps } from "./kit";
+import { C } from "./theme";
+import { CUTS, type CutName, type SceneId } from "./timeline";
+import { Hook } from "./scenes/Hook";
+import { Reveal } from "./scenes/Reveal";
+import { Outro } from "./scenes/Outro";
+
+const Todo: React.FC<SceneProps> = () => null;
+
+const SCENES: Record<SceneId, React.FC<SceneProps>> = {
+  hook: Hook,
+  reveal: Reveal,
+  paste: Todo,
+  video: Todo,
+  audio: Todo,
+  trim: Todo,
+  thumb: Todo,
+  queue: Todo,
+  phone: Todo,
+  engine: Todo,
+  outro: Outro,
+};
+
+const NON_FEATURE: SceneId[] = ["hook", "reveal", "outro"];
+
+export const Promo: React.FC<{ cut: CutName }> = ({ cut }) => {
+  const { fps, width, height } = useVideoConfig();
+  const { scenes } = CUTS[cut];
+  const loop = cut === "gif";
+  let n = 0;
+  return (
+    <OrientationContext.Provider value={height > width}>
+      <AbsoluteFill style={{ background: C.bg, color: C.text, fontFamily: "var(--sans)", overflow: "hidden" }}>
+        <LatticeBg />
+        {cut !== "gif" && <Audio src={staticFile(cut === "cut30" ? "lofi_cut30.wav" : "lofi_master60.wav")} volume={0.85} />}
+        <Series>
+          {scenes.map((s, i) => {
+            const d = Math.round(s.sec * fps);
+            const Scene = SCENES[s.id];
+            if (!NON_FEATURE.includes(s.id)) n++;
+            return (
+              <Series.Sequence key={i} durationInFrames={d}>
+                <CollapseWipe dur={d} enter={loop || i > 0} exit={loop || i < scenes.length - 1}>
+                  <Scene dur={d} num={String(n).padStart(2, "0")} />
+                </CollapseWipe>
+              </Series.Sequence>
+            );
+          })}
+        </Series>
+      </AbsoluteFill>
+    </OrientationContext.Provider>
+  );
+};

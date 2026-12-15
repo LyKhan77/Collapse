@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { ReadmeTutorial } from "./compositions/ReadmeTutorial";
 import { SocialDemo } from "./compositions/SocialDemo";
+import { Promo } from "./promo/Promo";
 import "./styles.css";
 
 export const RemotionRoot: React.FC = () => {
@@ -33,6 +34,9 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
       />
+      <Composition id="Promo16x9" component={Promo} durationInFrames={3600} fps={60} width={1920} height={1080} defaultProps={{ cut: "master" as const }} />
+      <Composition id="Promo9x16" component={Promo} durationInFrames={1800} fps={60} width={1080} height={1920} defaultProps={{ cut: "cut30" as const }} />
+      <Composition id="PromoGif" component={Promo} durationInFrames={720} fps={60} width={1920} height={1080} defaultProps={{ cut: "gif" as const }} />
     </>
   );
 };

@@ -13,4 +13,4 @@ docs/superpowers/plans/
 demo/out/
 demo/node_modules/
 demo/public/lofi_*
-temp/
+temp/.superpowers/
