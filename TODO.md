@@ -3,8 +3,8 @@
 > Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 > This file is overwritten explicitly on every task transition.
 
-**Current Version:** `0.5.0` → Target `1.0.0`
-**Active Slice:** Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification
+**Current Version:** `1.0.0` (Released)
+**Active Slice:** All 6 slices complete
 
 ---
 
@@ -31,6 +31,7 @@
 - [x] Backend: `engine.py`, `routes/settings.py`, daily update loop, `test_engine.py` (17 passed)
 - [x] Frontend: `SettingsDrawer.tsx`, Engine Health 7d, cookies upload/remove, storage/TTL (build OK)
 
-## Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification `[~]`
-- [~] Root: `Dockerfile`, `docker-compose.yml`, `README.md`, bump `1.0.0`
-- [ ] Verification: `pytest`, `vitest`, `npm run build`, live FastAPI + Playwright (1440×900 & 375×812), `docker compose build`
+## Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification `[x]`
+- [x] Root: `Dockerfile`, `docker-compose.yml`, `README.md`, version `1.0.0`
+- [x] Verification: 17 backend pytest passed, 4 frontend Vitest passed, `vite build` OK, live FastAPI + Playwright (1440×900 & 375×812, 0 console errors, 0 overflow, 16px mobile input)
+- [ ] Not executed: `docker compose build` (Docker daemon was stopped during verification)

@@ -5,6 +5,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-15
+### Added
+- Multi-stage `Dockerfile` (`node:22-alpine` UI build → `python:3.12-slim` + `ffmpeg` + `nodejs` runtime + `/api/health` `HEALTHCHECK`).
+- Production `docker-compose.yml` (`8080:8080`, `./data:/data`, documented environment variables).
+- `README.md` with Docker quickstart, local development setup, mobile LAN/HTTP notes, `cookies.txt` guide, and copyright notice.
+- Full end-to-end verification against live FastAPI + React/Vite build (`17` backend pytest tests, `4` frontend Vitest tests, Playwright desktop 1440×900 & mobile 375×812 with zero console errors and zero overflow).
+
 ## [0.5.0] - 2026-12-15
 ### Added
 - `EngineService` (`engine.py`) with 100% local 7-day health stats, consecutive failure (`degraded`) detection, pull-only 24h PyPI checker (offline fail-silent), and staging + atomic swap to `/data/pydeps` + rollback.

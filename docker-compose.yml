@@ -1,0 +1,18 @@
+services:
+  collapse:
+    image: collapse:1.0.0
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - APP_PASSWORD=
+      - MAX_JOBS=2
+      - FILE_TTL_HOURS=6
+      - MAX_STORAGE_GB=10
+      - ENABLE_SELF_UPDATE=false
+      - CHECK_UPDATES=true
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
