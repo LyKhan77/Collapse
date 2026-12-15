@@ -1,0 +1,25 @@
+{
+  "name": "collapse-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:16x9": "remotion render src/index.ts Social16x9 out/collapse-social-16x9.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:9x16": "remotion render src/index.ts Social9x16 out/collapse-social-9x16.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p",
+    "render:tutorial": "remotion render src/index.ts ReadmeTutorial out/readme-tutorial.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "@remotion/media": "^4.0.280",
+    "@remotion/transitions": "^4.0.280",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

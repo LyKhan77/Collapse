@@ -10,3 +10,5 @@ data/
 .playwright-mcp/
 TODO.md
 docs/superpowers/plans/
+demo/out/
+demo/node_modules/
