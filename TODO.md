@@ -3,8 +3,8 @@
 > Status legend: `[ ]` Pending · `[~]` In Progress · `[x]` Done
 > This file is overwritten explicitly on every task transition.
 
-**Current Version:** `0.3.0` → Target `0.4.0`
-**Active Slice:** Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts
+**Current Version:** `0.4.0` → Target `0.5.0`
+**Active Slice:** Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer
 
 ---
 
@@ -23,12 +23,12 @@
 - [x] Backend tests: 13 passed (`test_jobs_and_files.py`: TTL, quota eviction, Range 206, retry)
 - [x] Frontend: `QueueList.tsx`, SSE `/api/events` sync, background speed reactivity (build OK)
 
-## Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts `[~]`
-- [~] Backend: precision Trim verification (`ffmpeg` ±0.5s duration + `<2s` validation)
-- [ ] Frontend: `TrimPlayer.tsx` (YouTube IFrame / `<video playsinline>` / fallback + 44px scrubber) + `Composer` integration
+## Slice 4 (`v0.4.0`) — Synchronized Video Trim Player & ±0.5s Precision Cuts `[x]`
+- [x] Backend: 14 passed (`test_trim_validation_rejects_short_clips` + real `ffmpeg` ±0.5s)
+- [x] Frontend: `TrimPlayer.tsx` (YT IFrame / `<video playsinline>` / fallback + 44px scrubber) + `Composer` (4 Vitest tests + build OK)
 
-## Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer `[ ]`
-- [ ] Backend: `engine.py`, `routes/settings.py`, daily update loop, `test_engine.py`
+## Slice 5 (`v0.5.0`) — Local Engine Health, Persistent `yt-dlp` Update/Rollback & Settings Drawer `[~]`
+- [~] Backend: `engine.py`, `routes/settings.py`, daily update loop, `test_engine.py`
 - [ ] Frontend: `SettingsDrawer.tsx`, Engine Health 7d, cookies upload/remove, storage/TTL
 
 ## Slice 6 (`v1.0.0`) — Docker Multi-Stage, Compose, README & Full End-to-End Verification `[ ]`

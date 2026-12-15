@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+### Added
+- `TrimPlayer.tsx` supporting YouTube IFrame Player API (`playsinline=1`), `<video playsInline src="/api/preview/{inspect_id}">`, and timeline fallback synchronized with a 44px touch-hitbox dual-handle scrubber, playhead needle, `Play/Pause`, `-5s/+5s`, `Set in [I]`, `Set out [O]`, and `Loop`.
+- Backend `< 2s` trim validation test in `test_api.py` alongside `ffmpeg` ±0.5s precision cut verification.
+- `Composer.test.tsx` test covering `Trim clip` toggle and transport controls.
+
 ## [0.3.0] - 2026-12-15
 ### Added
 - `JobManager` (`jobs.py`) with `asyncio.Semaphore(MAX_JOBS)`, `EventBus` SSE pub/sub, and 5-minute TTL/storage-quota janitor.

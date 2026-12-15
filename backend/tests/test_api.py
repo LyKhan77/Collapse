@@ -50,3 +50,23 @@ def test_inspect_ssrf_and_thumbnail_conversion(tmp_path, monkeypatch, sample_med
         assert r.content.startswith(b"\x89PNG")
         assert client.get("/api/thumbnail/does-not-exist?format=jpg").status_code == 404
 
+
+def test_trim_validation_rejects_short_clips(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("CHECK_UPDATES", "false")
+    app = create_app(Settings.from_env())
+    with TestClient(app) as client:
+        monkeypatch.setattr("app.routes.jobs.validate_public_url", lambda u: u)
+        r = client.post(
+            "/api/jobs",
+            json={
+                "url": "https://youtu.be/abc",
+                "mode": "video",
+                "format": "mp4_universal",
+                "quality": "1080p",
+                "trim_start": 10.0,
+                "trim_end": 11.0,
+            },
+        )
+        assert r.status_code == 400
+

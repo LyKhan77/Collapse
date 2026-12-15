@@ -24,3 +24,10 @@ test("WAV disables cover art toggle and Thumbnail switches CTA", () => {
   fireEvent.click(screen.getByRole("tab", { name: "Thumbnail" }));
   expect(screen.getByRole("button", { name: /download thumbnail/i })).not.toBeNull();
 });
+
+test("Trim toggle reveals TrimPlayer with Play and Set in controls", () => {
+  render(<Composer media={{ ...media, preview_kind: "none" }} onSubmit={async () => {}} onDismiss={() => {}} onToast={() => {}} />);
+  fireEvent.click(screen.getByRole("switch", { name: /trim clip/i }));
+  expect(screen.getByRole("button", { name: /play/i })).not.toBeNull();
+  expect(screen.getByRole("button", { name: /set in/i })).not.toBeNull();
+});

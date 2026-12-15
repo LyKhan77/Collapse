@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { InspectMedia, Mode } from "../types";
 import { buildSpecSummary, fmtTime } from "../utils/format";
 import { Icon } from "./Icons";
+import { TrimPlayer } from "./TrimPlayer";
 
 const CONTAINERS: Array<[string, string, string, string?]> = [
   ["mp4_universal", "MP4 Universal", "H.264 + AAC. Plays on iPhone, Android, WhatsApp and editors.", "Compatible"],
@@ -33,11 +34,9 @@ interface ComposerProps {
   }) => Promise<void>;
   onDismiss: () => void;
   onToast: (msg: string) => void;
-  trimSlot?: React.ReactNode;
-  trimState?: { enabled: boolean; start: number; end: number; onToggle: () => void };
 }
 
-export function Composer({ media, onSubmit, onDismiss, onToast, trimSlot, trimState }: ComposerProps) {
+export function Composer({ media, onSubmit, onDismiss, onToast }: ComposerProps) {
   const [mode, setMode] = useState<Mode>("video");
   const [cont, setCont] = useState("mp4_universal");
   const [res, setRes] = useState(media.resolutions.includes("1080p") ? "1080p" : media.resolutions[0] || "1080p");
@@ -45,11 +44,16 @@ export function Composer({ media, onSubmit, onDismiss, onToast, trimSlot, trimSt
   const [abr, setAbr] = useState("192");
   const [embedMeta, setEmbedMeta] = useState(true);
   const [thf, setThf] = useState("jpg");
+  const [trimEnabled, setTrimEnabled] = useState(false);
+  const [trimStart, setTrimStart] = useState(0);
+  const [trimEnd, setTrimEnd] = useState(media.duration || 60);
   const [submitting, setSubmitting] = useState(false);
 
-  const trimEnabled = trimState?.enabled ?? false;
-  const trimStart = trimState?.start ?? 0;
-  const trimEnd = trimState?.end ?? media.duration;
+  useEffect(() => {
+    setTrimEnabled(false);
+    setTrimStart(0);
+    setTrimEnd(media.duration || 60);
+  }, [media.inspect_id, media.duration]);
 
   const currentFormat = mode === "thumb" ? thf : mode === "audio" ? afmt : cont;
   const currentQuality = mode === "audio" ? abr : res;
@@ -254,7 +258,7 @@ export function Composer({ media, onSubmit, onDismiss, onToast, trimSlot, trimSt
           </div>
         )}
 
-        {mode !== "thumb" && trimState && (
+        {mode !== "thumb" && (
           <div className="row">
             <div
               className="switch"
@@ -262,11 +266,11 @@ export function Composer({ media, onSubmit, onDismiss, onToast, trimSlot, trimSt
               tabIndex={0}
               aria-label="Trim clip"
               aria-checked={trimEnabled}
-              onClick={trimState.onToggle}
+              onClick={() => setTrimEnabled((v) => !v)}
               onKeyDown={(e) => {
                 if (e.key === " " || e.key === "Enter") {
                   e.preventDefault();
-                  trimState.onToggle();
+                  setTrimEnabled((v) => !v);
                 }
               }}
             >
@@ -285,7 +289,18 @@ export function Composer({ media, onSubmit, onDismiss, onToast, trimSlot, trimSt
               </div>
               <span className="sw" />
             </div>
-            {trimEnabled && trimSlot}
+            {trimEnabled && (
+              <TrimPlayer
+                media={media}
+                start={trimStart}
+                end={trimEnd}
+                onChangeRange={(a, b) => {
+                  setTrimStart(a);
+                  setTrimEnd(b);
+                }}
+                onToast={onToast}
+              />
+            )}
           </div>
         )}
       </div>
