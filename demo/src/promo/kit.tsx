@@ -62,7 +62,7 @@ export const ChapterFrame: React.FC<{
   const stageIn = pop(f, fps, 6, 18);
 
   const text = (
-    <div style={{ width: isV ? "100%" : 640, flex: "none" }}>
+    <div style={{ width: isV ? "100%" : 600, flex: "none" }}>
       <div className="mono" style={{ display: "flex", alignItems: "center", gap: 16, fontSize: isV ? 26 : 22, color: C.text2 }}>
         <span style={{ color: C.text }}>{num}</span>
         <span style={{ height: 2, width: 90 * line, background: C.text }} />
@@ -77,7 +77,7 @@ export const ChapterFrame: React.FC<{
           fontSize: isV ? 34 : 29,
           lineHeight: 1.38,
           color: C.text2,
-          maxWidth: isV ? 920 : 600,
+          maxWidth: isV ? 920 : 580,
           opacity: subIn,
           transform: `translateY(${(1 - subIn) * 18}px)`,
         }}
@@ -99,7 +99,8 @@ export const ChapterFrame: React.FC<{
         transform: `translateY(${(1 - stageIn) * 40}px) scale(${0.96 + stageIn * 0.04})`,
       }}
     >
-      <div style={{ width: 920, position: "relative" }}>{children}</div>
+      {/* 16:9 stage is scaled up so UI text stays legible on phones. */}
+      <div style={{ width: 920, position: "relative", transform: isV ? undefined : "scale(1.12)" }}>{children}</div>
     </div>
   );
 
@@ -306,6 +307,7 @@ export const KeyCap: React.FC<{ k: string; at: number; style?: React.CSSProperti
   const { fps } = useVideoConfig();
   const p = pop(f, fps, at, 9);
   if (f < at) return null;
+  const fade = 1 - ease(f, at + fps * 1.1, at + fps * 1.35, 0, 1);
   const press = f - at < 10 ? 6 : 0;
   return (
     <div
@@ -323,6 +325,7 @@ export const KeyCap: React.FC<{ k: string; at: number; style?: React.CSSProperti
         fontSize: 34,
         fontWeight: 600,
         transform: `translateY(${press}px) scale(${p})`,
+        opacity: fade,
         zIndex: 40,
         ...style,
       }}

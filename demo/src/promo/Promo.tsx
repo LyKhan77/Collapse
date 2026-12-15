@@ -7,16 +7,20 @@ import { CUTS, type CutName, type SceneId } from "./timeline";
 import { Hook } from "./scenes/Hook";
 import { Reveal } from "./scenes/Reveal";
 import { Outro } from "./scenes/Outro";
+import { Paste } from "./scenes/Paste";
+import { Video } from "./scenes/Video";
+import { Audio as AudioScene } from "./scenes/Audio";
+import { Trim } from "./scenes/Trim";
 
 const Todo: React.FC<SceneProps> = () => null;
 
 const SCENES: Record<SceneId, React.FC<SceneProps>> = {
   hook: Hook,
   reveal: Reveal,
-  paste: Todo,
-  video: Todo,
-  audio: Todo,
-  trim: Todo,
+  paste: Paste,
+  video: Video,
+  audio: AudioScene,
+  trim: Trim,
   thumb: Todo,
   queue: Todo,
   phone: Todo,
