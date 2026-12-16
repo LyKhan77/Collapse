@@ -12,6 +12,7 @@ Self-hosted, single-container media converter for YouTube and `yt-dlp`-supported
 [![React](https://img.shields.io/badge/react-19-FAFAFA?style=flat-square&labelColor=111113&color=242429)](frontend/package.json)
 [![Docker](https://img.shields.io/badge/docker-single_container-FAFAFA?style=flat-square&labelColor=111113&color=242429)](Dockerfile)
 [![Engine](https://img.shields.io/badge/engine-yt--dlp_+_Deno-FAFAFA?style=flat-square&labelColor=111113&color=242429)](Dockerfile)
+[![License](https://img.shields.io/badge/license-MIT-FAFAFA?style=flat-square&labelColor=111113&color=242429)](LICENSE)
 
 </div>
 
@@ -143,6 +144,10 @@ npm run render:gif         # 15s seamless loop -> docs/assets/demo.gif
 
 ---
 
-## Copyright Notice
+## Legal Notice & License
 
-Collapse is a self-hosted personal utility. Users are solely responsible for respecting copyright laws and platform terms of service for any media they download or convert.
+- **Self-Hosted Personal Utility:** Collapse is local, self-hosted software. It does not host, index, cache publicly, or distribute any media content, and is not intended to be operated as a public downloading service.
+- **Permitted Use & User Responsibility:** Collapse is intended for personal archiving and format conversion of media you own, content published under permissive/Creative Commons licenses, or material you have explicit permission to download. You are solely responsible for complying with applicable copyright laws and the Terms of Service of any third-party platform.
+- **No DRM Circumvention:** Collapse wraps `yt-dlp` and `ffmpeg` and does not bypass DRM, paywalls, or unauthorized private access controls.
+- **No Affiliation:** Collapse is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, Instagram, Meta, X, or any other third-party platform. All trademarks belong to their respective owners.
+- **License:** Released under the [MIT License](LICENSE). Provided *"as is"*, without warranty or liability of any kind.
